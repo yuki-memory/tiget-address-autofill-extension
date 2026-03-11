@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiget Auto Fill - 設定</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #d1d5db;
+        padding-bottom: 10px;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #555;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #6b7280;
+        box-shadow: 0 0 0 2px rgba(107, 114, 128, 0.2);
+      }
+      .form-row {
+        display: flex;
+        gap: 15px;
+      }
+      .form-row .form-group {
+        flex: 1;
+      }
+      .btn {
+        background: #374151;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 0;
+        cursor: pointer;
+        font-size: 16px;
+        margin-right: 10px;
+      }
+      .btn:hover {
+        background: #1f2937;
+      }
+      .btn-secondary {
+        background: #6c757d;
+      }
+      .btn-secondary:hover {
+        background: #545b62;
+      }
+      .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .section {
+        margin-bottom: 30px;
+        padding: 20px;
+        border: 1px solid #e9ecef;
+        border-radius: 6px;
+      }
+      .section h2 {
+        margin-top: 0;
+        color: #495057;
+        font-size: 18px;
+      }
+      .note {
+        background: #fff3cd;
+        color: #856404;
+        padding: 10px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Tiget Auto Fill 設定</h1>
+
+      <div class="note">
+        入力された個人情報はお使いのブラウザにのみ保存され、外部に送信されることはありません。
+      </div>
+
+      <div class="success-message" id="successMessage">
+        設定が正常に保存されました！
+      </div>
+
+      <form id="settingsForm">
+        <div class="section">
+          <h2>基本情報</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lastName">姓</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="田中"
+                autocomplete="family-name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="firstName">名</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="太郎"
+                autocomplete="given-name"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="lastNameKana">姓（カナ）</label>
+              <input
+                type="text"
+                id="lastNameKana"
+                name="lastNameKana"
+                placeholder="タナカ"
+                autocomplete="family-name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="firstNameKana">名（カナ）</label>
+              <input
+                type="text"
+                id="firstNameKana"
+                name="firstNameKana"
+                placeholder="タロウ"
+                autocomplete="given-name"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>連絡先</h2>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@example.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">電話番号</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="09012345678 または 090-1234-5678"
+              autocomplete="tel"
+            />
+            <small style="color: #666; font-size: 12px"
+              >※ハイフンありなしどちらでも可。分割フィールドにも自動対応</small
+            >
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>住所</h2>
+          <div class="form-group">
+            <label for="zipCode">郵便番号</label>
+            <input
+              type="text"
+              id="zipCode"
+              name="zipCode"
+              placeholder="123-4567"
+              autocomplete="postal-code"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prefecture">都道府県</label>
+            <select
+              id="prefecture"
+              name="prefecture"
+              autocomplete="address-level1"
+            >
+              <option value="">選択してください</option>
+              <option value="北海道">北海道</option>
+              <option value="青森県">青森県</option>
+              <option value="岩手県">岩手県</option>
+              <option value="宮城県">宮城県</option>
+              <option value="秋田県">秋田県</option>
+              <option value="山形県">山形県</option>
+              <option value="福島県">福島県</option>
+              <option value="茨城県">茨城県</option>
+              <option value="栃木県">栃木県</option>
+              <option value="群馬県">群馬県</option>
+              <option value="埼玉県">埼玉県</option>
+              <option value="千葉県">千葉県</option>
+              <option value="東京都">東京都</option>
+              <option value="神奈川県">神奈川県</option>
+              <option value="新潟県">新潟県</option>
+              <option value="富山県">富山県</option>
+              <option value="石川県">石川県</option>
+              <option value="福井県">福井県</option>
+              <option value="山梨県">山梨県</option>
+              <option value="長野県">長野県</option>
+              <option value="岐阜県">岐阜県</option>
+              <option value="静岡県">静岡県</option>
+              <option value="愛知県">愛知県</option>
+              <option value="三重県">三重県</option>
+              <option value="滋賀県">滋賀県</option>
+              <option value="京都府">京都府</option>
+              <option value="大阪府">大阪府</option>
+              <option value="兵庫県">兵庫県</option>
+              <option value="奈良県">奈良県</option>
+              <option value="和歌山県">和歌山県</option>
+              <option value="鳥取県">鳥取県</option>
+              <option value="島根県">島根県</option>
+              <option value="岡山県">岡山県</option>
+              <option value="広島県">広島県</option>
+              <option value="山口県">山口県</option>
+              <option value="徳島県">徳島県</option>
+              <option value="香川県">香川県</option>
+              <option value="愛媛県">愛媛県</option>
+              <option value="高知県">高知県</option>
+              <option value="福岡県">福岡県</option>
+              <option value="佐賀県">佐賀県</option>
+              <option value="長崎県">長崎県</option>
+              <option value="熊本県">熊本県</option>
+              <option value="大分県">大分県</option>
+              <option value="宮崎県">宮崎県</option>
+              <option value="鹿児島県">鹿児島県</option>
+              <option value="沖縄県">沖縄県</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="city">市区町村</label>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="新宿区"
+              autocomplete="address-level2"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="address">番地・建物名</label>
+            <input
+              type="text"
+              id="address"
+              name="address"
+              placeholder="1-2-3 サンプルマンション101"
+              autocomplete="street-address"
+            />
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>その他の情報</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="birthYear">生年</label>
+              <select id="birthYear" name="birthYear" autocomplete="bday-year">
+                <option value="">選択してください</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="birthMonth">生月</label>
+              <select
+                id="birthMonth"
+                name="birthMonth"
+                autocomplete="bday-month"
+              >
+                <option value="">選択してください</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="birthDay">生日</label>
+              <select id="birthDay" name="birthDay" autocomplete="bday-day">
+                <option value="">選択してください</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gender">性別</label>
+            <select id="gender" name="gender" autocomplete="sex">
+              <option value="">選択してください</option>
+              <option value="male">男性</option>
+              <option value="female">女性</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="text-align: center">
+          <button type="submit" class="btn">設定を保存</button>
+          <button type="button" class="btn btn-secondary" id="clearBtn">
+            設定をクリア
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

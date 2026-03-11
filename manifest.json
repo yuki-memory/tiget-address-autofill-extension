@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Tiget Auto Fill",
+  "version": "1.0.0",
+  "description": "Tiget.netのチケット購入時に個人情報を自動入力するChrome拡張機能",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://tiget.net/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://tiget.net/*"],
+      "js": ["src/content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "options_page": "src/options/options.html",
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Tiget Auto Fill"
+  }
+}

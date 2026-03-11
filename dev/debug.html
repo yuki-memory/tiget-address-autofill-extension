@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debug - Chrome Storage</title>
+  </head>
+  <body>
+    <h1>Chrome Storage Debug</h1>
+    <button id="loadData">データを読み込み</button>
+    <button id="saveTestData">テストデータを保存</button>
+    <button id="clearData">データをクリア</button>
+
+    <div
+      id="output"
+      style="
+        margin-top: 20px;
+        padding: 10px;
+        background: #f0f0f0;
+        border-radius: 5px;
+      "
+    >
+      <h3>データ内容:</h3>
+      <pre id="dataDisplay">まだ読み込まれていません</pre>
+    </div>
+
+    <script>
+      // データを読み込み
+      document
+        .getElementById("loadData")
+        .addEventListener("click", async () => {
+          try {
+            const data = await chrome.storage.sync.get([
+              "lastName",
+              "firstName",
+              "lastNameKana",
+              "firstNameKana",
+              "email",
+              "phone",
+              "zipCode",
+              "prefecture",
+              "city",
+              "address",
+              "birthYear",
+              "birthMonth",
+              "birthDay",
+              "gender",
+            ]);
+            document.getElementById("dataDisplay").textContent = JSON.stringify(
+              data,
+              null,
+              2
+            );
+          } catch (error) {
+            document.getElementById("dataDisplay").textContent =
+              "エラー: " + error.message;
+          }
+        });
+
+      // テストデータを保存
+      document
+        .getElementById("saveTestData")
+        .addEventListener("click", async () => {
+          try {
+            const testData = {
+              lastName: "",
+              firstName: "",
+              lastNameKana: "",
+              firstNameKana: "",
+              email: "test@example.com",
+              phone: "",
+              zipCode: "123-4567",
+              prefecture: "東京都",
+              city: "渋谷区",
+              address: "1-2-3",
+              birthYear: "1990",
+              birthMonth: "1",
+              birthDay: "1",
+              gender: "male",
+            };
+
+            await chrome.storage.sync.set(testData);
+            alert("テストデータを保存しました");
+
+            // 保存後にデータを再読み込み
+            document.getElementById("loadData").click();
+          } catch (error) {
+            alert("エラー: " + error.message);
+          }
+        });
+
+      // データをクリア
+      document
+        .getElementById("clearData")
+        .addEventListener("click", async () => {
+          try {
+            await chrome.storage.sync.clear();
+            alert("データをクリアしました");
+            document.getElementById("dataDisplay").textContent = "{}";
+          } catch (error) {
+            alert("エラー: " + error.message);
+          }
+        });
+
+      // ページ読み込み時にデータを自動読み込み
+      window.addEventListener("load", () => {
+        document.getElementById("loadData").click();
+      });
+    </script>
+  </body>
+</html>
